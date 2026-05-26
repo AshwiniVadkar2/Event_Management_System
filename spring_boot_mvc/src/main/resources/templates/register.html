@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register — Event Management</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<div class="auth-page">
+    <div class="auth-card">
+
+        <div class="auth-logo">
+            <div class="auth-logo-icon">&#128100;</div>
+            <h1 class="auth-title">Create account</h1>
+            <p class="auth-subtitle">Join us and start exploring events</p>
+        </div>
+
+        <div th:if="${error}" class="alert alert-error">
+            <span>&#9888;</span>
+            <span th:text="${error}"></span>
+        </div>
+
+        <form th:action="@{/saveUser}" th:object="${user}" method="post"
+              onsubmit="return validatePasswords()">
+
+            <div class="form-group">
+                <label class="form-label" for="username">Username</label>
+                <input class="form-input" type="text" id="username" th:field="*{username}"
+                       placeholder="Choose a username" required autocomplete="username">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="email">Email address</label>
+                <input class="form-input" type="email" id="email" th:field="*{email}"
+                       placeholder="you@example.com" required autocomplete="email">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="password">Password</label>
+                <input class="form-input" type="password" id="password" th:field="*{password}"
+                       placeholder="Create a password" required autocomplete="new-password"
+                       minlength="6">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="confirmPassword">Confirm password</label>
+                <input class="form-input" type="password" id="confirmPassword" name="confirmPassword"
+                       placeholder="Repeat your password" required autocomplete="new-password">
+                <span id="pw-error" style="display:none;color:var(--error);font-size:0.8rem;margin-top:0.25rem;"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full mt-2">Create Account</button>
+        </form>
+
+        <div class="divider"></div>
+
+        <p class="text-center text-sm">
+            Already have an account?
+            <a th:href="@{/}">Sign in</a>
+        </p>
+
+    </div>
+</div>
+
+<script>
+function validatePasswords() {
+    const pw = document.getElementById('password').value;
+    const cpw = document.getElementById('confirmPassword').value;
+    const err = document.getElementById('pw-error');
+    if (pw !== cpw) {
+        err.textContent = 'Passwords do not match.';
+        err.style.display = 'block';
+        return false;
+    }
+    err.style.display = 'none';
+    return true;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login — Event Management</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<div class="auth-page">
+    <div class="auth-card">
+
+        <div class="auth-logo">
+            <div class="auth-logo-icon">&#128197;</div>
+            <h1 class="auth-title">Welcome back</h1>
+            <p class="auth-subtitle">Sign in to your account to continue</p>
+        </div>
+
+        <div th:if="${error}" class="alert alert-error">
+            <span>&#9888;</span>
+            <span th:text="${error}"></span>
+        </div>
+
+        <div th:if="${success}" class="alert alert-success">
+            <span>&#10003;</span>
+            <span th:text="${success}"></span>
+        </div>
+
+        <form th:action="@{/login}" method="post">
+            <div class="form-group">
+                <label class="form-label" for="username">Username</label>
+                <input class="form-input" type="text" id="username" name="username"
+                       placeholder="Enter your username" required autocomplete="username">
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="password">Password</label>
+                <input class="form-input" type="password" id="password" name="password"
+                       placeholder="Enter your password" required autocomplete="current-password">
+            </div>
+            <button type="submit" class="btn btn-primary btn-full mt-2">Sign In</button>
+        </form>
+
+        <div class="divider"></div>
+
+        <p class="text-center text-sm">
+            Don't have an account?
+            <a th:href="@{/register}">Create one</a>
+        </p>
+        <p class="text-center text-sm mt-1">
+            <a th:href="@{/adminLogin}">Admin Login &rarr;</a>
+        </p>
+
+    </div>
+</div>
+</body>
+</html>

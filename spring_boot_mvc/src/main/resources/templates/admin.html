@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard — Event Management</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="navbar-brand">
+        <div class="logo-icon">&#9881;</div>
+        <span>Admin Dashboard</span>
+    </div>
+    <div class="navbar-right">
+        <span class="user-greeting">
+            <span th:text="${adminUsername}">admin</span>
+        </span>
+        <a th:href="@{/adminLogout}" class="btn-logout">Logout</a>
+    </div>
+</nav>
+
+<div class="page-wrapper">
+
+    <div class="page-header">
+        <h1 class="page-title">Event Management</h1>
+        <p class="page-subtitle">Create and manage events</p>
+    </div>
+
+    <div th:if="${success}" class="alert alert-success">
+        <span>&#10003;</span>
+        <span th:text="${success}"></span>
+    </div>
+
+    <div th:if="${error}" class="alert alert-error">
+        <span>&#9888;</span>
+        <span th:text="${error}"></span>
+    </div>
+
+    <div class="admin-grid">
+
+        <!-- CREATE EVENT FORM -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">&#43; Create New Event</h2>
+            </div>
+            <div class="card-body">
+                <form th:action="@{/saveEvent}" th:object="${event}" method="post">
+
+                    <div class="form-group">
+                        <label class="form-label" for="eventName">Event Name</label>
+                        <input class="form-input" type="text" id="eventName"
+                               th:field="*{eventName}" placeholder="e.g. Tech Summit 2025" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="eventDate">Date</label>
+                        <input class="form-input" type="date" id="eventDate"
+                               th:field="*{eventDate}" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="location">Location</label>
+                        <input class="form-input" type="text" id="location"
+                               th:field="*{location}" placeholder="e.g. Mumbai Convention Centre" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="details">Details</label>
+                        <textarea class="form-textarea" id="details"
+                                  th:field="*{details}" placeholder="Describe the event..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-full">Create Event</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- ALL EVENTS TABLE -->
+        <div>
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">All Events</h2>
+                    <span class="badge badge-primary"
+                          th:text="${#lists.size(events)} + ' event(s)'">0 events</span>
+                </div>
+
+                <div th:if="${#lists.isEmpty(events)}" class="empty-state">
+                    <div class="empty-state-icon">&#128197;</div>
+                    <div class="empty-state-title">No events yet</div>
+                    <div class="empty-state-desc">Use the form to create your first event.</div>
+                </div>
+
+                <div th:unless="${#lists.isEmpty(events)}" class="table-wrapper" style="border:none;box-shadow:none;border-radius:0 0 var(--radius-lg) var(--radius-lg);">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Event Name</th>
+                                <th>Date</th>
+                                <th>Location</th>
+                                <th>Details</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="e : ${events}">
+                                <td>
+                                    <strong th:text="${e.eventName}">Name</strong>
+                                </td>
+                                <td th:text="${e.eventDate}">Date</td>
+                                <td th:text="${e.location}">Location</td>
+                                <td>
+                                    <span th:text="${#strings.abbreviate(e.details, 60)}">Details</span>
+                                </td>
+                                <td>
+                                    <a th:href="@{/admin/event/{id}/users(id=${e.id})}"
+                                       class="btn btn-secondary btn-sm">
+                                        &#128100; View Users
+                                    </a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+</body>
+</html>

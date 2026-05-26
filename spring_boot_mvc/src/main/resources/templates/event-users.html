@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Registrations — Event Management</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="navbar-brand">
+        <div class="logo-icon">&#9881;</div>
+        <span>Admin Dashboard</span>
+    </div>
+    <div class="navbar-right">
+        <span class="user-greeting" th:text="${adminUsername}">admin</span>
+        <a th:href="@{/adminLogout}" class="btn-logout">Logout</a>
+    </div>
+</nav>
+
+<div class="page-wrapper">
+
+    <div class="page-header" style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+        <div>
+            <h1 class="page-title">Registered Users</h1>
+            <p class="page-subtitle">
+                Event: <strong th:text="${event.eventName}">Event Name</strong>
+                &nbsp;&bull;&nbsp;
+                <span th:text="${event.eventDate}">Date</span>
+                &nbsp;&bull;&nbsp;
+                <span th:text="${event.location}">Location</span>
+            </p>
+        </div>
+        <a th:href="@{/admin/dashboard}" class="btn btn-secondary">&larr; Back to Dashboard</a>
+    </div>
+
+    <!-- Empty state -->
+    <div th:if="${#lists.isEmpty(users)}" class="empty-state" style="background:white;border-radius:var(--radius-lg);border:1px solid var(--border);padding:3rem;">
+        <div class="empty-state-icon">&#128100;</div>
+        <div class="empty-state-title">No registrations yet</div>
+        <div class="empty-state-desc">No users have booked this event yet.</div>
+    </div>
+
+    <!-- Users table -->
+    <div th:unless="${#lists.isEmpty(users)}" class="card">
+        <div class="card-header">
+            <h2 class="card-title">Attendees</h2>
+            <span class="badge badge-success"
+                  th:text="${#lists.size(users)} + ' registered'">0 registered</span>
+        </div>
+
+        <div class="table-wrapper" style="border:none;box-shadow:none;border-radius:0 0 var(--radius-lg) var(--radius-lg);">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Username</th>
+                        <th>Email</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="u, stat : ${users}">
+                        <td class="text-muted text-sm" th:text="${stat.count}">1</td>
+                        <td>
+                            <strong th:text="${u.username}">username</strong>
+                        </td>
+                        <td th:text="${u.email}">email@example.com</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>
